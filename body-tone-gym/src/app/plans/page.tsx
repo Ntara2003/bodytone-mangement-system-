@@ -1,0 +1,2 @@
+import {db} from '@/db';import {plans} from '@/db/schema';import {formatZar} from '@/lib/money';
+export default async function Plans(){const rows=await db.select().from(plans).all();return <><h1 className="text-3xl font-black mb-6">Membership plans</h1><div className="grid md:grid-cols-3 gap-4">{rows.map(p=><div className="panel p-5" key={p.id}><h2 className="text-xl font-bold">{p.name}</h2><p className="text-3xl font-black my-3">{formatZar(p.priceCents)}</p><p className="muted">{p.durationDays} days</p><p className="muted mt-2">{p.description}</p></div>)}</div></>}

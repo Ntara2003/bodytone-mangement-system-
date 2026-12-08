@@ -1,0 +1,10 @@
+services:
+  body-tone-gym:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET}
+      DATABASE_PATH: /app/data/gym.db
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

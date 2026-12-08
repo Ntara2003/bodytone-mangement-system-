@@ -1,0 +1,3 @@
+import { NextRequest,NextResponse } from 'next/server'; import { z } from 'zod'; import { verifyPassword,createSession } from '@/lib/auth';
+const schema=z.object({email:z.string().email(),password:z.string().min(1)});
+export async function POST(req:NextRequest){const body=schema.safeParse(await req.json().catch(()=>null));if(!body.success)return NextResponse.json({error:'Enter a valid email and password.'},{status:400});const user=await verifyPassword(body.data.email,body.data.password);if(!user)return NextResponse.json({error:'Incorrect email or password.'},{status:401});await createSession(user);return NextResponse.json({ok:true});}

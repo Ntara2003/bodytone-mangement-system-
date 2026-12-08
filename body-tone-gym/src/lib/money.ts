@@ -1,0 +1,2 @@
+export function formatZar(cents: number): string { return new Intl.NumberFormat('en-ZA', { style: 'currency', currency: 'ZAR', maximumFractionDigits: cents % 100 === 0 ? 0 : 2 }).format(cents / 100).replace(/\u00a0/g, ' '); }
+export function parseRandToCents(value: string): number { const n = Number(value.replace(/[^0-9.]/g, '')); if (!Number.isFinite(n) || n < 0) throw new Error('Enter a valid amount.'); return Math.round(n * 100); }
